@@ -428,7 +428,7 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
 
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true"></span>
-    <div><b>Zion Photobooth</b><small>chụp là dính · 28 concept · nét 900 dpi</small></div></div>
+    <div><b>Zion Photobooth</b><small>chụp là dính · 56 concept · nét 900 dpi</small></div></div>
   <div class="contact">
     <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener"><i>Zalo</i>0888 191 504</a>
     <button class="btn sm" id="copyPhone" type="button">Sao chép số</button>
@@ -521,7 +521,7 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
   </aside>
 
   <section class="stage" id="stage">
-    <div class="marquee" aria-hidden="true"><div class="ticker"><span>ZION PHOTOBOOTH <b>✦</b> CHỤP LÀ DÍNH <b>✦</b> 28 CONCEPT <b>✦</b> ZALO 0888 191 504 <b>✦</b> ẢNH NÉT 900 DPI <b>✦</b></span><span>ZION PHOTOBOOTH <b>✦</b> CHỤP LÀ DÍNH <b>✦</b> 28 CONCEPT <b>✦</b> ZALO 0888 191 504 <b>✦</b> ẢNH NÉT 900 DPI <b>✦</b></span></div></div>
+    <div class="marquee" aria-hidden="true"><div class="ticker"><span>ZION PHOTOBOOTH <b>✦</b> CHỤP LÀ DÍNH <b>✦</b> 56 CONCEPT <b>✦</b> ZALO 0888 191 504 <b>✦</b> ẢNH NÉT 900 DPI <b>✦</b></span><span>ZION PHOTOBOOTH <b>✦</b> CHỤP LÀ DÍNH <b>✦</b> 56 CONCEPT <b>✦</b> ZALO 0888 191 504 <b>✦</b> ẢNH NÉT 900 DPI <b>✦</b></span></div></div>
     <i class="deco d1" aria-hidden="true">✦</i><i class="deco d2" aria-hidden="true">✦</i><i class="deco d3" aria-hidden="true">✺</i>
     <button class="shutter" id="btnShutter" type="button" aria-label="Mở camera để chụp"><span></span><em>CHỤP THÔI!</em></button>
     <div class="stage-tools"><button class="btn sm" id="btn3d" type="button" aria-pressed="false">Xem 3D</button></div>
@@ -625,7 +625,7 @@ const FONTS = FONT_GROUPS.flatMap(g => g[1]);
 const FONT_W = Object.fromEntries(FONTS.map(f => [f[0], f[1]]));
 
 // Concept: chữ có fs = tỉ lệ chiều cao khoảng chữ dưới đáy; sticker [emoji, x, y, cỡ, xoay]
-const CATS = [['wedding','Cưới'],['birthday','Sinh nhật'],['anniv','Kỷ niệm & tình yêu'],['grad','Tốt nghiệp'],['holiday','Lễ Tết'],['friends','Bạn bè & tiệc'],['family','Gia đình & em bé'],['travel','Du lịch'],['style','Phong cách']];
+const CATS = [['wedding','Cưới'],['birthday','Sinh nhật'],['anniv','Kỷ niệm & tình yêu'],['grad','Tốt nghiệp'],['holiday','Lễ Tết'],['friends','Bạn bè & tiệc'],['family','Gia đình & em bé'],['travel','Du lịch'],['event','Sự kiện & doanh nghiệp'],['style','Phong cách']];
 const T2 = (t, font, color, o = {}) => ({ t, font, color, weight: FONT_W[font] || 400, fs: .17, fy: .8, ...o });
 const T1 = (t, font, color, o = {}) => ({ t, font, color, weight: FONT_W[font] || 400, fs: .42, fy: .4, ...o });
 const THEMES = {
@@ -694,6 +694,63 @@ const THEMES = {
     texts: [T1('Ngày xưa ấy', 'Dancing Script', '#5a381c', { fs: .44 }), T2('{date}', 'Space Mono', '#7b5532', { fs: .15 })], stickers: [['🌼', .91, .87, .1, 10], ['✉️', .09, .88, .1, -10]] },
   korean: { cat: 'style', name: 'Tối Giản Hàn', tag: 'Trắng sạch, chữ nhỏ', bg: { type: 'solid', c: '#f5f4f1' }, pad: .055, gap: .018, radius: 0, borderW: 0, borderColor: '#ffffff', filter: 'soft',
     texts: [T1('our little moments', 'Josefin Sans', '#222222', { fs: .2, fy: .42, ls: .06 }), T2('{dko}', 'Space Mono', '#8a8a8a', { weight: 400, fs: .13, fy: .72 })], stickers: [['🤍', .9, .9, .055, 0]] },
+  /* ===== Concept bổ sung 2.5 ===== */
+  weddingBlush: { cat: 'wedding', name: 'Pastel Ngọt Ngào', tag: 'Hồng đào loang', bg: { type: 'blobs', base: '#fff1ec', colors: ['#ffc9d6', '#ffe0c2', '#f7d1ff'] }, pad: .065, gap: .03, radius: .04, borderW: .013, borderColor: '#ffffff', filter: 'soft', slotShadow: true,
+    texts: [T1('Happily Ever After', 'Great Vibes', '#c25476', { fs: .46 }), T2('Minh & An · {date}', 'Josefin Sans', '#a35a6f', { ls: .1 })], stickers: [['🤍', .09, .87, .09, -8], ['🕊️', .91, .06, .11, 10]] },
+  weddingTrad: { cat: 'wedding', name: 'Song Hỷ', tag: 'Đỏ cưới truyền thống', bg: { type: 'tet', base: '#a80f1c', gold: '#f3c35a' }, pad: .075, gap: .028, radius: 0, borderW: .009, borderColor: '#f3c35a', filter: 'warm', decor: ['goldFrameTet'],
+    texts: [T1('Song Hỷ Lâm Môn', 'Charm', '#f3c35a', { fs: .42 }), T2('Lễ vu quy · {date}', 'Be Vietnam Pro', '#ffe3a8', { fs: .14 })], stickers: [['🏮', .09, .06, .12, -6], ['🏮', .91, .06, .12, 6], ['💍', .91, .87, .1, 0]] },
+  weddingBoho: { cat: 'wedding', name: 'Boho Đồng Nội', tag: 'Đất nung, cỏ lau', bg: { type: 'terrazzo', base: '#f3e6d6', colors: ['#c9825b', '#e4b48f', '#9c6b4e', '#d8c3a5'] }, pad: .07, gap: .03, radius: .12, borderW: .012, borderColor: '#fffaf3', filter: 'warm', decor: ['leaves'],
+    texts: [T1('Mãi là nhà', 'Alex Brush', '#8a4f33', { fs: .5 }), T2('Tiệc cưới đồng nội · {date}', 'Lora', '#9c6b4e', { italic: true })], stickers: [['🌾', .91, .87, .1, 8]] },
+  birthdayPop: { cat: 'birthday', name: 'Pop Art', tag: 'Tia nắng, chữ truyện tranh', bg: { type: 'rays', base: '#ffd23f', ray: '#ff5c5c' }, pad: .06, gap: .028, radius: 0, borderW: .012, borderColor: '#111111', filter: 'bright',
+    texts: [T1('HAPPY B-DAY!', 'Bungee', '#ffffff', { stroke: '#111111', sw: .2, fs: .4 }), T2('Bùm! Thêm một tuổi xịn', 'Grandstander', '#111111', { stroke: '#ffffff', sw: .12 })], stickers: [['💥', .09, .06, .13, -10], ['🎉', .91, .87, .12, 8]] },
+  birthdayMermaid: { cat: 'birthday', name: 'Nàng Tiên Cá', tag: 'Xanh ngọc, tím ánh', bg: { type: 'bokeh', stops: ['#7fe3e0', '#b9a5ff'], colors: ['#ffffff', '#ffd6f5', '#c8fff6'] }, pad: .065, gap: .03, radius: .05, borderW: .013, borderColor: '#ffffff', filter: 'cool', slotShadow: true,
+    texts: [T1('Mermaid Party', 'Pacifico', '#ffffff', { stroke: '#7b5cd6', sw: .14, fs: .38 }), T2('Bé Na tròn 6 tuổi', 'Mali', '#5a3fb0')], stickers: [['🧜‍♀️', .09, .06, .13, -8], ['🐚', .91, .87, .1, 0], ['🫧', .91, .06, .1, 0]] },
+  birthdayDino: { cat: 'birthday', name: 'Khủng Long Con', tag: 'Caro xanh lá, vui nhộn', bg: { type: 'gingham', base: '#f2ffe8', c: '#8fd46b' }, pad: .065, gap: .03, radius: .04, borderW: .013, borderColor: '#2f6b2a', filter: 'bright',
+    texts: [T1('ROAR! Happy Birthday', 'Grandstander', '#2f6b2a', { stroke: '#ffffff', sw: .14, fs: .36 }), T2('Bé Tin lên 3 · {date}', 'Mali', '#3d7d36')], stickers: [['🦖', .09, .06, .14, -8], ['🦕', .91, .87, .12, 8], ['🌋', .91, .06, .1, 0]] },
+  loveLetter: { cat: 'anniv', name: 'Thư Tình', tag: 'Giấy kẻ hồng, tem thư', bg: { type: 'lined', base: '#fff5f7', line: '#ffcbd8', margin: '#ff8fb0' }, pad: .07, gap: .04, radius: 0, borderW: .02, borderColor: '#ffffff', filter: 'warm', decor: ['tape'], slotShadow: true,
+    texts: [T1('Gửi người thương', 'Dancing Script', '#c2185b', { fs: .44 }), T2('ký tên: mãi là của em · {date}', 'Patrick Hand', '#a0406a', { fs: .18 })], stickers: [['💌', .91, .87, .11, 10], ['💋', .09, .88, .09, -10]] },
+  loveNight: { cat: 'anniv', name: 'Hẹn Hò Đêm', tag: 'Đèn vàng lung linh', bg: { type: 'bokeh', stops: ['#2a1330', '#120914'], colors: ['#ffcf7a', '#ff9db5', '#ffe9b8'] }, pad: .065, gap: .03, radius: .02, borderW: .008, borderColor: '#ffcf7a', filter: 'warm',
+    texts: [T1('Date Night', 'Great Vibes', '#ffd88f', { fs: .5 }), T2('tối nay chỉ có hai ta · {date}', 'Quicksand', '#ffc1d0')], stickers: [['🍷', .91, .87, .1, 8], ['🌙', .91, .06, .1, 0]] },
+  gradPastel: { cat: 'grad', name: 'Tốt Nghiệp Pastel', tag: 'Tím xanh mộng mơ', bg: { type: 'blobs', base: '#eef0ff', colors: ['#c7b8ff', '#a8e3ff', '#ffd6ec'] }, pad: .065, gap: .03, radius: .04, borderW: .013, borderColor: '#ffffff', filter: 'soft', slotShadow: true,
+    texts: [T1('We did it!', 'Pacifico', '#5b4bc4', { fs: .4 }), T2('Tốt nghiệp {year} · thanh xuân rực rỡ', 'Quicksand', '#4b5aa8')], stickers: [['🎓', .09, .06, .12, -10], ['🎉', .91, .87, .11, 8]] },
+  gradUni: { cat: 'grad', name: 'Áo Cử Nhân', tag: 'Đỏ đô, tia vàng', bg: { type: 'rays', base: '#6d1022', ray: '#7d1a2d' }, pad: .07, gap: .028, radius: .01, borderW: .007, borderColor: '#f0c75e', filter: 'none', decor: ['goldFrame'],
+    texts: [T1('Cử Nhân {year}', 'Playfair Display', '#f0c75e', { italic: true, weight: 500, fs: .44 }), T2('Hành trang mới, ước mơ lớn', 'Be Vietnam Pro', '#ffe9c2', { fs: .13 })], stickers: [['🎓', .91, .06, .12, 10], ['📜', .09, .87, .1, -8]] },
+  newyear: { cat: 'holiday', name: 'Pháo Hoa Năm Mới', tag: 'Đêm giao thừa', bg: { type: 'bokeh', stops: ['#0d1033', '#05061a'], colors: ['#ffd36b', '#ff7ad9', '#7ae0ff'] }, pad: .065, gap: .03, radius: .02, borderW: .008, borderColor: '#ffd36b', filter: 'drama', decor: ['sparkles'],
+    texts: [T1('HAPPY NEW YEAR', 'Anton', '#ffd36b', { fs: .42, ls: .06 }), T2('Chào {year} · cùng đếm ngược nào!', 'Lexend', '#e9e4ff', { fs: .14 })], stickers: [['🎆', .09, .06, .13, 0], ['🥂', .91, .87, .1, 8], ['✨', .91, .06, .1, 0]] },
+  women: { cat: 'holiday', name: 'Ngày Phụ Nữ', tag: '8/3 · 20/10', bg: { type: 'flowers', base: '#ffe6ef', colors: ['#ff9fc0', '#ffc2d6', '#ffffff'], center: '#ffd36b' }, pad: .065, gap: .03, radius: .03, borderW: .013, borderColor: '#ffffff', filter: 'soft', slotShadow: true,
+    texts: [T1('Chúc mừng ngày Phụ nữ', 'Dancing Script', '#c2185b', { fs: .4 }), T2('Luôn xinh đẹp và hạnh phúc', 'Quicksand', '#b04477')], stickers: [['💐', .09, .06, .12, -8], ['🌷', .91, .87, .11, 8]] },
+  teacher: { cat: 'holiday', name: 'Tri Ân Thầy Cô', tag: '20/11 · giấy vở', bg: { type: 'lined', base: '#fbfaf4', line: '#c8dbef', margin: '#f0a5a5' }, pad: .07, gap: .04, radius: 0, borderW: .018, borderColor: '#ffffff', filter: 'bright', slotShadow: true,
+    texts: [T1('Tri ân thầy cô', 'Sriracha', '#2b59c3', { fs: .42 }), T2('Ngày Nhà giáo Việt Nam 20/11', 'Itim', '#c2185b')], stickers: [['📚', .09, .87, .1, -8], ['🌹', .91, .87, .1, 8], ['✏️', .91, .06, .1, -30]] },
+  xmasCheck: { cat: 'holiday', name: 'Noel Kẻ Caro', tag: 'Đỏ trắng ấm áp', bg: { type: 'gingham', base: '#ffffff', c: '#d62839' }, pad: .065, gap: .03, radius: .02, borderW: .013, borderColor: '#ffffff', filter: 'warm', slotShadow: true,
+    texts: [T1('Merry & Bright', 'Lobster', '#0f5132', { stroke: '#ffffff', sw: .14, fs: .42 }), T2('Noel {year} · ấm áp bên nhau', 'Quicksand', '#a4161a', { stroke: '#ffffff', sw: .12 })], stickers: [['🎄', .09, .06, .12, -6], ['🍪', .91, .87, .1, 8], ['🧦', .91, .06, .1, 10]] },
+  disco: { cat: 'friends', name: 'Disco 70s', tag: 'Tia cam hồng, retro', bg: { type: 'rays', base: '#ff7a3d', ray: '#ff4fa0', n: 24 }, pad: .06, gap: .03, radius: .03, borderW: .013, borderColor: '#2b0f3a', filter: 'warm', decor: ['sparkles'],
+    texts: [T1('DISCO NIGHT', 'Bungee', '#ffe066', { stroke: '#2b0f3a', sw: .18, fs: .38 }), T2('groovy · {date}', 'Pacifico', '#2b0f3a', { fs: .18 })], stickers: [['🪩', .09, .06, .13, 0], ['🕺', .91, .87, .11, 6], ['💃', .09, .87, .11, -6]] },
+  kpop: { cat: 'friends', name: 'Idol Photocard', tag: 'Pastel, lấp lánh', bg: { type: 'blobs', base: '#fdf3ff', colors: ['#ffc4e8', '#c9d8ff', '#d9ffe9'] }, pad: .06, gap: .026, radius: .05, borderW: .01, borderColor: '#ffffff', filter: 'soft', decor: ['sparkles'], slotShadow: true,
+    texts: [T1('my bias ♡', 'Josefin Sans', '#d2559c', { fs: .34, ls: .08 }), T2('PHOTOCARD · No. 0{year}', 'Space Mono', '#7a6aa8', { fs: .12 })], stickers: [['💖', .09, .06, .1, -10], ['🎀', .91, .06, .11, 10], ['⭐', .91, .87, .09, 0]] },
+  picnic: { cat: 'friends', name: 'Picnic Cuối Tuần', tag: 'Caro đỏ, nắng nhẹ', bg: { type: 'gingham', base: '#fffaf0', c: '#e63946' }, pad: .065, gap: .03, radius: .03, borderW: .013, borderColor: '#ffffff', filter: 'bright', slotShadow: true,
+    texts: [T1('Picnic Day', 'Pacifico', '#e63946', { stroke: '#ffffff', sw: .14, fs: .4 }), T2('nắng đẹp, bạn vui · {date}', 'Patrick Hand', '#5a3a1a', { stroke: '#ffffff', sw: .1, fs: .18 })], stickers: [['🧺', .09, .87, .11, -6], ['🍉', .91, .87, .1, 8], ['🌻', .91, .06, .1, 0]] },
+  longevity: { cat: 'family', name: 'Mừng Thọ', tag: 'Đỏ vàng phúc lộc', bg: { type: 'tet', base: '#8f0d18', gold: '#e9b949' }, pad: .075, gap: .028, radius: .01, borderW: .009, borderColor: '#e9b949', filter: 'warm', decor: ['goldFrameTet'],
+    texts: [T1('Phúc Như Đông Hải', 'Charm', '#f3c35a', { fs: .42 }), T2('Thọ Tỷ Nam Sơn · mừng ông bà 80 tuổi', 'Be Vietnam Pro', '#ffe3a8', { fs: .13 })], stickers: [['🍑', .09, .87, .1, 0], ['🏮', .91, .06, .12, 6]] },
+  firstBday: { cat: 'family', name: 'Thôi Nôi', tag: 'Xanh dương, bóng bay', bg: { type: 'stripes', a: '#dbeeff', b: '#f5faff' }, pad: .065, gap: .03, radius: .05, borderW: .014, borderColor: '#ffffff', filter: 'soft', decor: ['balloons'], slotShadow: true,
+    texts: [T1('Mừng bé thôi nôi', 'Comfortaa', '#3a7bd5', { stroke: '#ffffff', sw: .12, fs: .38 }), T2('Bé Gạo tròn 1 tuổi · {date}', 'Mali', '#3a6db0')], stickers: [['👶', .09, .87, .11, -8], ['🎂', .91, .87, .11, 6]] },
+  boarding: { cat: 'travel', name: 'Vé Máy Bay', tag: 'Boarding pass', bg: { type: 'solid', c: '#eaf5ff' }, pad: .07, gap: .025, radius: .02, borderW: .012, borderColor: '#ffffff', filter: 'bright', decor: ['lineFrame'], slotShadow: true,
+    texts: [T1('BOARDING PASS', 'Space Mono', '#0b3b75', { fs: .3, ls: .08 }), T2('SGN ✈ DAD · CỔNG 7 · {date}', 'Space Mono', '#4a6fa5', { fs: .13 })], stickers: [['✈️', .91, .06, .12, 12], ['🧳', .09, .87, .1, -6]] },
+  saigon: { cat: 'travel', name: 'Sài Gòn Về Đêm', tag: 'Đèn phố bokeh', bg: { type: 'bokeh', stops: ['#1a1036', '#0a0716'], colors: ['#ff5fa2', '#5ce1ff', '#ffd45c'] }, pad: .065, gap: .03, radius: .015, borderW: .007, borderColor: '#5ce1ff', glow: true, filter: 'cool',
+    texts: [T1('Sài Gòn đêm nay', 'Chakra Petch', '#5ce1ff', { glow: true, fs: .36 }), T2('phố lên đèn · {date}', 'Lexend', '#ff9fcb', { fs: .14 })], stickers: [['🌃', .91, .06, .11, 0], ['🛵', .09, .87, .11, -6]] },
+  chrome: { cat: 'style', name: 'Chrome Bạc', tag: 'Ánh kim Y2K', bg: { type: 'grad', stops: ['#f2f4f7', '#a9b0bb', '#e9edf2', '#8c95a3'], angle: 160 }, pad: .06, gap: .028, radius: .03, borderW: .01, borderColor: '#ffffff', filter: 'cool', decor: ['sparkles'],
+    texts: [T1('CHROME CORE', 'Anton', '#ffffff', { stroke: '#3a4150', sw: .14, fs: .4, ls: .05 }), T2('silver mode · {year}', 'Space Mono', '#2f3542', { fs: .13 })], stickers: [['💿', .09, .06, .11, 0], ['🪐', .91, .87, .1, 8]] },
+  magazine: { cat: 'style', name: 'Bìa Tạp Chí', tag: 'Chữ to, sang chảnh', bg: { type: 'solid', c: '#ffffff' }, pad: .06, gap: .02, radius: 0, borderW: 0, borderColor: '#ffffff', filter: 'drama',
+    texts: [T1('ZION MAG', 'Anton', '#e11d48', { fs: .52, ls: .04 }), T2('SỐ ĐẶC BIỆT · {date} · CHÂN DUNG NĂM NAY', 'Montserrat', '#111111', { fs: .11, ls: .12 })], stickers: [] },
+  polaroid: { cat: 'style', name: 'Polaroid Trắng', tag: 'Viền dày cổ điển', bg: { type: 'solid', c: '#e9e7e2' }, pad: .07, gap: .045, radius: 0, borderW: .035, borderColor: '#ffffff', filter: 'vintage', slotShadow: true,
+    texts: [T1('good times', 'Patrick Hand', '#333333', { fs: .4 }), T2('{date}', 'Space Mono', '#777777', { fs: .13 })], stickers: [] },
+  candy: { cat: 'style', name: 'Kẹo Mút Gen Z', tag: 'Terrazzo màu kẹo', bg: { type: 'terrazzo', base: '#fff6fb', colors: ['#ff4fa0', '#c6f35c', '#b9a5ff', '#7cd4ff', '#ffe066'] }, pad: .06, gap: .028, radius: .04, borderW: .012, borderColor: '#15111c', filter: 'bright',
+    texts: [T1('chụp là dính', 'Grandstander', '#15111c', { stroke: '#ffffff', sw: .16, fs: .4 }), T2('ZION PHOTOBOOTH · {date}', 'Space Mono', '#ff4fa0', { fs: .13 })], stickers: [['🍭', .09, .06, .12, -10], ['✨', .91, .87, .1, 0]] },
+  yep: { cat: 'event', name: 'Year End Party', tag: 'Đen vàng, tiệc tất niên', bg: { type: 'rays', base: '#121212', ray: '#1d1a14', n: 36 }, pad: .07, gap: .028, radius: 0, borderW: .007, borderColor: '#d4af37', filter: 'drama', decor: ['goldFrame', 'sparkles'],
+    texts: [T1('YEAR END PARTY', 'Cormorant Garamond', '#e8c56a', { fs: .34, ls: .18 }), T2('Cảm ơn một năm rực rỡ · {year}', 'Montserrat', '#f3e3b0', { fs: .12, ls: .08 })], stickers: [['🥂', .91, .06, .1, 8], ['🏆', .09, .06, .1, -6]] },
+  opening: { cat: 'event', name: 'Khai Trương', tag: 'Hồng phát, tia đỏ', bg: { type: 'rays', base: '#c1121f', ray: '#d62839' }, pad: .07, gap: .028, radius: .01, borderW: .009, borderColor: '#ffd166', filter: 'warm', decor: ['goldFrameTet'],
+    texts: [T1('Khai Trương Hồng Phát', 'Lobster', '#ffd166', { stroke: '#7a0a12', sw: .1, fs: .38 }), T2('Buôn may bán đắt · {date}', 'Be Vietnam Pro', '#fff1c1', { fs: .14 })], stickers: [['🎊', .09, .06, .12, -8], ['💰', .91, .87, .1, 8], ['🧧', .91, .06, .11, 10]] },
+  corporate: { cat: 'event', name: 'Sự Kiện Công Ty', tag: 'Xanh navy tối giản', bg: { type: 'solid', c: '#0f1b33' }, pad: .065, gap: .022, radius: .01, borderW: .006, borderColor: '#ffffff', filter: 'none', decor: ['lineFrame'],
+    texts: [T1('THANK YOU FOR COMING', 'Montserrat', '#ffffff', { fs: .24, ls: .14 }), T2('Hội nghị khách hàng {year}', 'Be Vietnam Pro', '#9fb3d9', { fs: .13 })], stickers: [] },
 };
 const STICKERS = [
   ['Tình yêu', '❤️ 💕 💖 💘 💌 💋 😍 🥰 💍 🌹 🤍 💗'],
@@ -780,6 +837,23 @@ function drawBg(ctx, W, H, st, m) {
     ctx.strokeStyle = b.margin; ctx.lineWidth = Math.max(1, m * .003); ctx.beginPath(); ctx.moveTo(m * .05, 0); ctx.lineTo(m * .05, H); ctx.stroke();
   } else if (b.type === 'stripes') {
     ctx.fillStyle = b.b; ctx.fillRect(0, 0, W, H); ctx.fillStyle = b.a; const s = m * .05; for (let x = 0; x < W; x += 2 * s) ctx.fillRect(x, 0, s, H);
+  } else if (b.type === 'rays') {
+    ctx.fillStyle = b.base; ctx.fillRect(0, 0, W, H); const cx = W / 2, cy = H * .42, R0 = Math.hypot(W, H), n = b.n || 32; ctx.fillStyle = b.ray;
+    for (let i = 0; i < n; i += 2) { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R0, i / n * 6.2832, (i + 1) / n * 6.2832); ctx.closePath(); ctx.fill(); }
+  } else if (b.type === 'gingham') {
+    ctx.fillStyle = b.base; ctx.fillRect(0, 0, W, H); const s = m * .055; ctx.fillStyle = b.c; ctx.globalAlpha = .42;
+    for (let x = 0; x < W; x += 2 * s) ctx.fillRect(x, 0, s, H); for (let y = 0; y < H; y += 2 * s) ctx.fillRect(0, y, W, s); ctx.globalAlpha = 1;
+  } else if (b.type === 'blobs') {
+    ctx.fillStyle = b.base; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 10; i++) { const x = R() * W, y = R() * H, r = m * (.35 + R() * .55), c = b.colors[i % b.colors.length]; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c + 'dd'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  } else if (b.type === 'bokeh') {
+    const g0 = ctx.createLinearGradient(0, 0, 0, H); b.stops.forEach((c, i) => g0.addColorStop(i / (b.stops.length - 1), c)); ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+    const n = Math.round(W * H / (m * m) * 26);
+    for (let i = 0; i < n; i++) { const x = R() * W, y = R() * H, r = m * (.02 + R() * .07), c = b.colors[i % b.colors.length]; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c + 'aa'); g.addColorStop(.7, c + '55'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  } else if (b.type === 'terrazzo') {
+    ctx.fillStyle = b.base; ctx.fillRect(0, 0, W, H); const n = Math.round(W * H / (m * m) * 90);
+    for (let i = 0; i < n; i++) { ctx.save(); ctx.translate(R() * W, R() * H); ctx.rotate(R() * 6.3); ctx.fillStyle = b.colors[i % b.colors.length]; const s = m * (.008 + R() * .022), k = i % 3;
+      ctx.beginPath(); if (k === 0) ctx.arc(0, 0, s * .6, 0, 7); else if (k === 1) { ctx.moveTo(-s, s * .6); ctx.lineTo(s, s * .7); ctx.lineTo(0, -s); ctx.closePath(); } else rr(ctx, -s, -s * .4, s * 2, s * .8, s * .4); ctx.fill(); ctx.restore(); }
   } else if (b.type === 'tet') {
     ctx.fillStyle = b.base; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = b.gold; ctx.globalAlpha = .16; ctx.lineWidth = m * .004; const s = m * .12;
     for (let y = 0, row = 0; y < H + s; y += s * .5, row++) for (let x = (row % 2) * s / 2; x < W + s; x += s) { ctx.beginPath(); ctx.arc(x, y, s * .5, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, s * .3, Math.PI, 0); ctx.stroke(); }
