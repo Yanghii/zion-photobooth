@@ -4,7 +4,7 @@
 **Tải app máy tính:** mục [Releases](https://github.com/Yanghii/zion-photobooth/releases) (Windows `.exe`, Mac `.dmg`)  
 Liên hệ Zalo: 0888 191 504
 
-Chụp ảnh trực tiếp bằng webcam (đếm ngược, chụp cả bộ), xếp vào 28 concept chia theo 9 dịp (cưới, sinh nhật, kỷ niệm, tốt nghiệp, lễ Tết, bạn bè, gia đình, du lịch, phong cách), 8 khổ ảnh, 13 bố cục, hơn 80 icon và 29 phông chữ tiếng Việt. Xuất ảnh tới 900 dpi.
+Chụp ảnh trực tiếp bằng webcam (đếm ngược, chụp cả bộ), xếp vào 56 concept chia theo 10 dịp (cưới, sinh nhật, kỷ niệm, tốt nghiệp, lễ Tết, bạn bè, gia đình, du lịch, sự kiện & doanh nghiệp, phong cách), 8 khổ ảnh, 13 bố cục, hơn 80 icon và 29 phông chữ tiếng Việt. Xuất ảnh tới 900 dpi.
 
 ## Cấu trúc
 - `src/zion.html` — mã nguồn duy nhất của giao diện. Sửa ở đây.
