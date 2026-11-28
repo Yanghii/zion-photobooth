@@ -205,6 +205,51 @@ textarea{resize:vertical;min-height:60px}
 #cam .shots img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
 #cam .check{color:#f2f1f6}
 @media (max-width:760px){#cam{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#cam .side{max-height:46vh}}
+
+/* Biển hiệu đèn bóng trên sân khấu */
+.marquee{position:absolute;top:0;left:0;right:0;z-index:2;height:46px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--accent-depth),var(--accent) 70%,var(--accent-depth));box-shadow:0 6px 14px -6px var(--depth-strong),0 -1px 0 rgba(255,255,255,.25) inset}
+.marquee::before,.marquee::after{content:"";position:absolute;left:10px;right:10px;height:8px;
+  background:radial-gradient(circle,#fff7d6 0 2.2px,rgba(255,214,120,.85) 3px,rgba(255,200,80,0) 5.5px) 0 50%/20px 8px repeat-x;animation:twinkle 1.6s steps(2) infinite}
+.marquee::before{top:3px}.marquee::after{bottom:3px;animation-delay:.8s}
+@keyframes twinkle{50%{filter:brightness(.55)}}
+.marquee b{position:relative;font-family:var(--f-mark);font-weight:400;font-size:15px;letter-spacing:.22em;color:#fff6dd;
+  text-shadow:0 0 8px rgba(255,220,140,.9),1px 1px 0 var(--accent-depth),2px 2px 0 rgba(0,0,0,.25)}
+.stage{padding-top:70px}
+.stage-tools{top:58px}
+/* Nút chụp tròn kiểu máy ảnh */
+.shutter{position:absolute;right:20px;bottom:20px;z-index:3;width:74px;height:74px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#4a4452,#1b1720 70%);box-shadow:0 4px 0 #0c0a0f,0 16px 26px -8px var(--depth-strong),0 0 0 4px var(--panel),0 0 0 5px var(--line);transition:transform .12s,box-shadow .12s}
+.shutter span{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent-2),var(--accent) 55%,var(--accent-depth));
+  box-shadow:0 3px 0 var(--accent-depth),0 0 0 3px rgba(255,255,255,.12),0 -2px 6px rgba(255,255,255,.35) inset}
+.shutter:hover{transform:translateY(-2px)}
+.shutter:active{transform:translateY(3px);box-shadow:0 1px 0 #0c0a0f,0 6px 12px -6px var(--depth-strong),0 0 0 4px var(--panel),0 0 0 5px var(--line)}
+.shutter em{position:absolute;bottom:-22px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.stage.is3d .shutter{display:none}
+/* Tab có biểu tượng */
+.tabs button{display:inline-flex;align-items:center;gap:6px}
+.tabs svg{width:16px;height:16px;flex:none}
+/* Concept xếp hàng cuộn ngang theo dịp */
+.concepts{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:118px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.concepts .ccard{scroll-snap-align:start}
+.cgroup.solo .concepts{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible}
+.ccard{position:relative}
+.ccard[aria-pressed="true"]::after{content:"✓";position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 2px 0 var(--accent-depth),0 0 0 3px var(--panel)}
+.cgroup h4{display:flex;align-items:baseline;justify-content:space-between}
+.cgroup h4 small{font-size:11.5px}
+/* Tiêu đề thương hiệu nhẹ hơn */
+.brand b{text-shadow:1px 1px 0 var(--accent),2px 2px 0 var(--accent-depth),0 6px 12px var(--depth)}
+.hint{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hint span{background:var(--panel-glass);border:1px solid var(--line);border-radius:999px;padding:3px 10px;box-shadow:0 2px 0 var(--depth)}
+@media (max-width:900px){.stage{padding-top:64px;padding-bottom:110px}.shutter{right:50%;transform:translateX(50%);bottom:28px}.shutter:hover{transform:translateX(50%) translateY(-2px)}.shutter:active{transform:translateX(50%) translateY(3px)}}
+
+/* Tab dạng lưới 6 ô, biểu tượng trên chữ */
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;overflow:visible}
+.tabs button{flex-direction:column;gap:3px;padding:8px 2px 7px;font-size:11.5px;line-height:1.15;text-align:center;white-space:normal}
+.tabs svg{width:19px;height:19px}
+@media (max-width:900px){.hint{display:none}.stage-tools{top:auto;bottom:44px;left:16px;right:auto}.app .stage{padding-block:64px 120px}#cv{max-height:56vh}}
+@media (prefers-reduced-motion:reduce){.marquee::before,.marquee::after{animation:none}}
 @media (max-width:900px){
   body{display:block}
   .app{grid-template-columns:1fr;height:auto;padding-block:10px}
@@ -242,12 +287,12 @@ textarea{resize:vertical;min-height:60px}
 <main class="app">
   <aside class="panel">
     <nav class="tabs" role="tablist" aria-label="Công cụ">
-      <button role="tab" data-tab="concept" aria-selected="true">Concept</button>
-      <button role="tab" data-tab="layout" aria-selected="false">Khổ &amp; bố cục</button>
-      <button role="tab" data-tab="photos" aria-selected="false">Ảnh</button>
-      <button role="tab" data-tab="icons" aria-selected="false">Icon</button>
-      <button role="tab" data-tab="text" aria-selected="false">Chữ</button>
-      <button role="tab" data-tab="export" aria-selected="false">Xuất</button>
+      <button role="tab" data-tab="concept" data-ic="1" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .7-.8 2-.7-2-2-.7 2-.8z"/></svg>Concept</button>
+      <button role="tab" data-tab="layout" data-ic="1" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Khổ ảnh</button>
+      <button role="tab" data-tab="photos" data-ic="1" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>Ảnh</button>
+      <button role="tab" data-tab="icons" data-ic="1" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5a4.5 4.5 0 007 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>Icon</button>
+      <button role="tab" data-tab="text" data-ic="1" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6"/><path d="M12 4.5v15"/><path d="M9 19.5h6"/></svg>Chữ</button>
+      <button role="tab" data-tab="export" data-ic="1" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>Xuất</button>
     </nav>
 
     <section class="tab" id="tab-concept">
@@ -320,11 +365,13 @@ textarea{resize:vertical;min-height:60px}
   </aside>
 
   <section class="stage" id="stage">
+    <div class="marquee" aria-hidden="true"><b>ZION PHOTOBOOTH</b></div>
+    <button class="shutter" id="btnShutter" type="button" aria-label="Mở camera để chụp"><span></span><em>CHỤP NGAY</em></button>
     <div class="stage-tools"><button class="btn sm" id="btn3d" type="button" aria-pressed="false">Xem 3D</button></div>
     <div class="canvas-wrap" id="print"><canvas id="cv" aria-label="Khung ảnh photobooth"></canvas><div class="glare" aria-hidden="true"></div></div>
     <p class="mode3d">Di chuột để xoay tấm ảnh. Bấm “Thoát 3D” để chỉnh sửa tiếp.</p>
     <div class="selbar" id="selbar" hidden></div>
-    <p class="hint">Kéo để di chuyển icon và chữ · kéo chấm góc để đổi cỡ · kéo trong ô ảnh để căn khung · thả ảnh vào đây để thêm</p>
+    <p class="hint"><span>Kéo icon, chữ để di chuyển</span><span>Kéo chấm góc để đổi cỡ</span><span>Kéo trong ô ảnh để căn khung</span><span>Thả ảnh vào đây</span></p>
   </section>
 </main>
 
@@ -693,6 +740,7 @@ function applyTheme(id) {
   Object.assign(S, { theme: id, pad: th.pad, gap: th.gap, radius: th.radius, borderW: th.borderW, borderColor: th.borderColor, filter: th.filter, bgOverride: null, sel: null });
   S.items = themeItems(th, S);
   syncUI(); buildSelbar(); draw();
+  const card = document.querySelector(`.ccard[data-id="${id}"]`); if (card && card.parentElement.scrollWidth > card.parentElement.clientWidth) card.parentElement.scrollTo({ left: card.offsetLeft - 8, behavior: 'smooth' });
 }
 
 /* ---------- Ảnh ---------- */
@@ -878,7 +926,7 @@ function buildConcepts() {
 }
 function filterCats() {
   document.querySelectorAll('#cats .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === catSel));
-  document.querySelectorAll('.cgroup').forEach(g => g.hidden = catSel !== 'all' && g.dataset.c !== catSel);
+  document.querySelectorAll('.cgroup').forEach(g => { g.hidden = catSel !== 'all' && g.dataset.c !== catSel; g.classList.toggle('solo', catSel !== 'all'); });
 }
 function drawConceptThumbs() {
   document.querySelectorAll('.ccard').forEach(b => {
@@ -1108,7 +1156,7 @@ async function camAuto() {
     if (!cam.abort) { no.textContent = 'Xong!'; await wait(800); camClose(); toast(`Đã chụp ${n} ảnh vào khung`); } }
   finally { cam.busy = false; no.hidden = true; }
 }
-$('#btnCam').onclick = camOpen; $('#camDone').onclick = camClose; $('#camOne').onclick = camOne; $('#camAuto').onclick = camAuto;
+$('#btnCam').onclick = camOpen; $('#btnShutter').onclick = camOpen; $('#camDone').onclick = camClose; $('#camOne').onclick = camOne; $('#camAuto').onclick = camAuto;
 $('#camDevice').onchange = e => camStart(e.target.value);
 $('#camMirror').onchange = e => camV.classList.toggle('mirror', e.target.checked);
 document.querySelectorAll('#camTimer .chip').forEach(b => b.onclick = () => { cam.timer = +b.dataset.t; document.querySelectorAll('#camTimer .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); });
