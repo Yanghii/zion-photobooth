@@ -557,6 +557,7 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
   </div>
   <div class="side">
     <div class="group"><h3>Camera</h3><select id="camDevice" class="field" aria-label="Chọn camera"></select>
+      <button class="btn" id="camFlip" type="button" hidden>Đổi camera trước / sau</button>
       <label class="check"><input type="checkbox" id="camMirror" checked> Lật như gương</label></div>
     <div class="group"><h3>Đếm ngược</h3><div class="chips" id="camTimer">
       <button class="chip" data-t="0" aria-pressed="false">Tắt</button><button class="chip" data-t="3" aria-pressed="true">3 giây</button><button class="chip" data-t="5" aria-pressed="false">5 giây</button><button class="chip" data-t="10" aria-pressed="false">10 giây</button></div></div>
@@ -1279,7 +1280,7 @@ document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.s
 
 
 /* ---------- Camera trực tiếp ---------- */
-const cam = { stream: null, timer: 3, busy: false, shots: [] };
+const cam = { stream: null, timer: 3, busy: false, shots: [], facing: 'user' };
 const camV = $('#camVideo');
 function camMsg(t) { const m = $('#camMsg'); m.textContent = t || ''; m.hidden = !t; }
 async function camStart(deviceId) {
@@ -1287,11 +1288,17 @@ async function camStart(deviceId) {
   cam.stream = null;
   if (!navigator.mediaDevices?.getUserMedia) { camMsg('Trình xem này không mở được camera. Hãy dùng bản app Windows hoặc Mac, hoặc bấm “Thêm ảnh” để tải ảnh đã chụp.'); return; }
   try {
-    cam.stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
+    cam.stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, facingMode: deviceId ? undefined : { ideal: cam.facing }, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
     camV.srcObject = cam.stream; camMsg('');
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
     const cur = cam.stream.getVideoTracks()[0]?.getSettings().deviceId, sel = $('#camDevice'); sel.innerHTML = '';
     devs.forEach((d, i) => { const o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || `Camera ${i + 1}`; if (d.deviceId === cur) o.selected = true; sel.append(o); });
+    /* Camera sau thì không lật, camera trước thì lật như gương */
+    const tr = cam.stream.getVideoTracks()[0], st = tr?.getSettings() || {}, lbl = tr?.label || '';
+    const isBack = st.facingMode === 'environment' || /back|rear|environment|sau|后|背面/i.test(lbl);
+    cam.facing = isBack ? 'environment' : 'user';
+    $('#camMirror').checked = !isBack; camV.classList.toggle('mirror', !isBack);
+    $('#camFlip').hidden = devs.length < 2;
   } catch (e) {
     const n = e?.name;
     camMsg(n === 'NotAllowedError' ? 'Camera đang bị chặn. Trên Mac: Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Camera → bật cho Photobooth. Trên Windows: Cài đặt → Quyền riêng tư → Camera → cho phép ứng dụng dùng camera.'
@@ -1333,6 +1340,7 @@ async function camAuto() {
 }
 $('#btnCam').onclick = camOpen; $('#btnShutter').onclick = camOpen; $('#mbShoot').onclick = camOpen; $('#noteShoot').onclick = camOpen; $('#camDone').onclick = camClose; $('#camOne').onclick = camOne; $('#camAuto').onclick = camAuto;
 $('#camDevice').onchange = e => camStart(e.target.value);
+$('#camFlip').onclick = () => { if (cam.busy) return; cam.facing = cam.facing === 'user' ? 'environment' : 'user'; camStart(); };
 $('#camMirror').onchange = e => camV.classList.toggle('mirror', e.target.checked);
 document.querySelectorAll('#camTimer .chip').forEach(b => b.onclick = () => { cam.timer = +b.dataset.t; document.querySelectorAll('#camTimer .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 document.addEventListener('keydown', e => { if ($('#cam').hidden) return; if (e.code === 'Space') { e.preventDefault(); camOne(); } if (e.key === 'Escape') camClose(); }, true);
