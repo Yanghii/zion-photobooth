@@ -308,11 +308,115 @@ textarea{resize:vertical;min-height:60px}
   .top-actions .btn{padding:8px 11px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ GIAO DIỆN MỚI 2.4: GEN Z — màu kẹo, viền mực dày, bóng khối cứng như sticker ============
+   Đổi màu nhanh: --pink (nút chính) · --lime (tab đang chọn, ticker) · --lav (bóng ảnh) · --butter (concept đang chọn) · --ink (viền + bóng) */
+:root{
+  --pink:#ff4fa0; --lime:#c6f35c; --lav:#b9a5ff; --sky:#7cd4ff; --butter:#ffe066; --ink:#15111c;
+  --bg:#f1eaff; --panel:#fffdf8; --panel-glass:rgba(255,253,248,.9); --fg:#15111c; --muted:#5d5670; --chip:#ffffff; --chip-hi:#ffffff; --line:#15111c;
+  --accent:#ff4fa0; --accent-2:#ff7ac0; --accent-depth:#15111c; --accent-soft:#ffe1f0; --accent-ink:#15111c;
+  --stroke:#15111c; --hard:#15111c; --dot:rgba(21,17,28,.13); --stage-bg:#e4d9ff;
+  --f-display:"Bungee","Be Vietnam Pro",system-ui,sans-serif; --f-mono:"Space Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#130f19; --panel:#201a2a; --panel-glass:rgba(32,26,42,.92); --fg:#f7f2ff; --muted:#b4abc8; --chip:#2b2437; --chip-hi:#2b2437; --line:#000;
+  --accent-soft:#40182f; --stroke:#000; --hard:#000; --dot:rgba(255,255,255,.08); --stage-bg:#1c1628; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#130f19; --panel:#201a2a; --panel-glass:rgba(32,26,42,.92); --fg:#f7f2ff; --muted:#b4abc8; --chip:#2b2437; --chip-hi:#2b2437; --line:#000;
+  --accent-soft:#40182f; --stroke:#000; --hard:#000; --dot:rgba(255,255,255,.08); --stage-bg:#1c1628; color-scheme:dark}
+
+body{background:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:22px 22px}
+/* Khung chung: viền 2px + bóng cứng */
+.top,.panel,.stage,.selbar,.ccard,.scard,.lcard,.chip,.btn,.thumb,.stickers button,.presets button,.zalo,.drop,.sample-note,textarea,select,.field,input[type=color]{
+  border:2px solid var(--stroke)!important}
+.top{background:var(--panel);box-shadow:5px 5px 0 var(--hard);border-radius:22px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.brand b{font-family:var(--f-display);color:var(--fg);text-shadow:2px 2px 0 var(--pink);letter-spacing:.03em}
+.brand small{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.mark{background:var(--ink);box-shadow:3px 3px 0 var(--pink);border:2px solid var(--ink)}
+.zalo{background:var(--chip);box-shadow:3px 3px 0 var(--hard);border-radius:999px}
+.zalo i{background:#0068ff;border:1.5px solid var(--ink)}
+
+/* Nút: bấm là "dính" xuống */
+.btn{background:var(--chip);color:var(--fg);border-radius:14px;box-shadow:4px 4px 0 var(--hard);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--hard)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--hard)}
+.btn.primary{background:var(--pink);color:var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.btn.primary:hover{box-shadow:5px 5px 0 var(--hard)}
+.btn.primary:active{box-shadow:0 0 0 var(--hard)}
+.btn.danger{color:#d61f69}
+.btn[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+
+/* Bảng điều khiển */
+.panel{background:var(--panel);border-radius:24px;box-shadow:6px 6px 0 var(--hard)}
+.tabs{background:var(--panel);border-bottom:2px solid var(--stroke)}
+.tabs button{border-radius:14px;color:var(--muted);border:2px solid transparent}
+.tabs button:hover{background:var(--accent-soft);color:var(--fg)}
+.tabs button[aria-selected="true"]{background:var(--lime);color:var(--ink);border-color:var(--stroke);box-shadow:3px 3px 0 var(--hard)}
+.tab h3{font-family:var(--f-mono);font-weight:700;font-size:11.5px;letter-spacing:.12em;color:var(--fg)}
+.tab h3::before{content:"✦ ";color:var(--pink)}
+.cgroup h4{font-family:var(--f-display);font-weight:400;font-size:13px;letter-spacing:.03em}
+.cgroup h4 small{font-family:var(--f-mono)}
+.chip{background:var(--chip);border-radius:999px;box-shadow:2px 2px 0 var(--hard);font-weight:700}
+.chip:active{transform:translate(2px,2px);box-shadow:none}
+.chip[aria-pressed="true"]{background:var(--lav);color:var(--ink);box-shadow:2px 2px 0 var(--hard)}
+.ccard{background:var(--chip);border-radius:16px;box-shadow:4px 4px 0 var(--hard);transform:none}
+.ccard:hover{transform:translate(-2px,-2px) rotate(-1.2deg);box-shadow:6px 6px 0 var(--hard)}
+.ccard canvas{border:2px solid var(--stroke);box-shadow:none;border-radius:8px}
+.ccard[aria-pressed="true"],.scard[aria-pressed="true"],.lcard[aria-pressed="true"]{background:var(--butter);color:var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.ccard[aria-pressed="true"] span,.scard[aria-pressed="true"] span,.lcard[aria-pressed="true"] span{color:#4d4660}
+.ccard[aria-pressed="true"]::after{background:var(--pink);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.scard,.lcard{background:var(--chip);box-shadow:3px 3px 0 var(--hard)}
+.scard i em{border-color:var(--fg);box-shadow:2px 2px 0 var(--pink)}
+.lcard .mini{border:1.5px solid var(--stroke);box-shadow:none}
+.lcard .mini i{background:var(--lav);opacity:1}
+.thumb{box-shadow:3px 3px 0 var(--hard);border-radius:12px}
+.thumb .n{background:var(--lime);color:var(--ink);border:1.5px solid var(--ink)}
+.stickers button,.presets button{background:var(--chip);box-shadow:3px 3px 0 var(--hard);border-radius:12px}
+.stickers button:hover{transform:translate(-1px,-1px) rotate(-6deg) scale(1.08)}
+.drop{background:var(--accent-soft);border-style:dashed!important;border-radius:18px}
+textarea,select,.field{background:var(--chip);border-radius:12px;box-shadow:none}
+textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(--lime)}
+.row input[type=range],.selbar input[type=range]{accent-color:var(--pink)}
+.panel-foot{border-top:2px solid var(--stroke)}
+
+/* Sân khấu */
+.stage{background:var(--stage-bg);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px);background-size:18px 18px;border-radius:26px;box-shadow:6px 6px 0 var(--hard)}
+.stage::before{display:none}
+#cv{border:2px solid var(--ink);border-radius:4px;box-shadow:10px 10px 0 var(--lav),10px 10px 0 2px var(--ink)}
+.canvas-wrap::after{display:none}
+.marquee{height:42px;background:var(--lime);border-bottom:2px solid var(--stroke);box-shadow:none;overflow:hidden;justify-content:flex-start}
+.marquee::before,.marquee::after{display:none}
+.ticker{display:flex;width:max-content;animation:tick 26s linear infinite}
+.ticker span{font-family:var(--f-display);font-size:14px;letter-spacing:.08em;color:var(--ink);white-space:nowrap;padding-right:28px}
+.ticker b{color:var(--pink);-webkit-text-stroke:.6px var(--ink);font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+.deco{position:absolute;z-index:1;pointer-events:none;font-style:normal;font-family:var(--f-display);line-height:1;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.deco.d1{left:22px;bottom:70px;font-size:46px;color:var(--butter);transform:rotate(-14deg)}
+.deco.d2{left:58px;bottom:34px;font-size:26px;color:var(--pink);transform:rotate(12deg)}
+.deco.d3{right:110px;top:66px;font-size:30px;color:var(--sky);transform:rotate(18deg)}
+.shutter{background:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--pink),0 0 0 0 transparent}
+.shutter span{background:var(--pink);border:3px solid #fff;box-shadow:none}
+.shutter:active{box-shadow:0 0 0 var(--pink)}
+.shutter em{font-family:var(--f-display);font-weight:400;font-size:11px;color:var(--fg);letter-spacing:.06em;background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;bottom:-26px;box-shadow:2px 2px 0 var(--ink)}
+.sample-note{background:var(--butter);color:var(--ink);box-shadow:3px 3px 0 var(--hard);-webkit-backdrop-filter:none;backdrop-filter:none;transform:rotate(-1deg)}
+.hint span{background:var(--panel);border:2px solid var(--stroke);box-shadow:2px 2px 0 var(--hard);font-family:var(--f-mono);font-size:11px}
+.selbar{background:var(--panel);border-radius:18px;box-shadow:5px 5px 0 var(--hard);-webkit-backdrop-filter:none;backdrop-filter:none}
+.selbar .ttl{font-family:var(--f-display);font-weight:400}
+#toast{background:var(--ink);color:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--pink);font-family:var(--f-ui)}
+#toast button{background:var(--lime);color:var(--ink);border:2px solid #fff}
+#modal .box{border:2px solid var(--stroke);box-shadow:8px 8px 0 var(--pink)}
+.mbar{background:var(--panel);border-top:2px solid var(--stroke);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.mbar .shutter{box-shadow:4px 4px 0 var(--pink)}
+.presets button{background:#fffdf8}
+#cv{max-height:calc(100vh - 340px)}
+.shutter{bottom:34px}
+@media (max-width:900px){.deco{display:none}}
+@media (prefers-reduced-motion:reduce){.ticker{animation:none}}
 </style>
 
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true"></span>
-    <div><b>Zion Photobooth</b><small>28 concept · 9 dịp · 29 phông chữ · ảnh nét tới 900 dpi</small></div></div>
+    <div><b>Zion Photobooth</b><small>chụp là dính · 28 concept · nét 900 dpi</small></div></div>
   <div class="contact">
     <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener"><i>Zalo</i>0888 191 504</a>
     <button class="btn sm" id="copyPhone" type="button">Sao chép số</button>
@@ -337,8 +441,8 @@ textarea{resize:vertical;min-height:60px}
 
     <section class="tab" id="tab-concept">
       <div class="group">
-        <h3>Chọn concept</h3>
-        <p class="note">Chọn dịp, rồi chọn concept. Mỗi concept đổi nền, viền, bộ lọc, chữ và icon. Ảnh của bạn được giữ nguyên.</p>
+        <h3>Chọn vibe</h3>
+        <p class="note">Chọn dịp rồi chọn concept. Đổi kiểu thoải mái, ảnh của bạn vẫn giữ nguyên.</p>
         <div class="chips" id="cats"></div>
         <div id="concepts" class="group" style="gap:18px"></div>
       </div>
@@ -405,10 +509,11 @@ textarea{resize:vertical;min-height:60px}
   </aside>
 
   <section class="stage" id="stage">
-    <div class="marquee" aria-hidden="true"><b>ZION PHOTOBOOTH</b></div>
-    <button class="shutter" id="btnShutter" type="button" aria-label="Mở camera để chụp"><span></span><em>CHỤP NGAY</em></button>
+    <div class="marquee" aria-hidden="true"><div class="ticker"><span>ZION PHOTOBOOTH <b>✦</b> CHỤP LÀ DÍNH <b>✦</b> 28 CONCEPT <b>✦</b> ZALO 0888 191 504 <b>✦</b> ẢNH NÉT 900 DPI <b>✦</b></span><span>ZION PHOTOBOOTH <b>✦</b> CHỤP LÀ DÍNH <b>✦</b> 28 CONCEPT <b>✦</b> ZALO 0888 191 504 <b>✦</b> ẢNH NÉT 900 DPI <b>✦</b></span></div></div>
+    <i class="deco d1" aria-hidden="true">✦</i><i class="deco d2" aria-hidden="true">✦</i><i class="deco d3" aria-hidden="true">✺</i>
+    <button class="shutter" id="btnShutter" type="button" aria-label="Mở camera để chụp"><span></span><em>CHỤP THÔI!</em></button>
     <div class="stage-tools"><button class="btn sm" id="btn3d" type="button" aria-pressed="false">Xem 3D</button></div>
-    <p class="sample-note" id="sampleNote" hidden>Đang dùng ảnh mẫu <button class="btn sm primary" id="noteShoot" type="button">Chụp ảnh của bạn</button><button class="btn sm" id="noteUpload" type="button">Tải ảnh lên</button></p>
+    <p class="sample-note" id="sampleNote" hidden>Đây là ảnh mẫu thôi nha <button class="btn sm primary" id="noteShoot" type="button">Chụp hình mình</button><button class="btn sm" id="noteUpload" type="button">Tải ảnh lên</button></p>
     <div class="canvas-wrap" id="print"><canvas id="cv" aria-label="Khung ảnh photobooth"></canvas><div class="glare" aria-hidden="true"></div></div>
     <p class="mode3d">Di chuột để xoay tấm ảnh. Bấm “Thoát 3D” để chỉnh sửa tiếp.</p>
     <div class="selbar" id="selbar" hidden></div>
