@@ -421,6 +421,16 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
 .shutter{bottom:34px}
 @media (max-width:900px){.deco{display:none}}
 @media (prefers-reduced-motion:reduce){.ticker{animation:none}}
+
+/* GIAO DIỆN MỚI: in ảnh — chỉ in tấm ảnh, đúng khổ giấy, không lề */
+#printArea{display:none}
+@media print{
+  :root{padding:0!important}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;display:block!important}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:flex!important;align-items:center;justify-content:center;width:100%;height:100vh;overflow:hidden;break-inside:avoid}
+  #printArea img{display:block;max-width:100%;max-height:100vh;width:auto;height:auto;object-fit:contain}
+}
 </style>
 </head>
 <body>
@@ -436,6 +446,7 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
   <div class="top-actions">
     <button class="btn" id="btnCam" type="button" hidden>Chụp ảnh</button>
     <button class="btn" id="btnUpload" type="button">Thêm ảnh</button>
+    <button class="btn" id="btnPrint" type="button">In ảnh</button>
     <button class="btn primary" id="btnExport" type="button">Tải ảnh về</button>
   </div>
 </header>
@@ -516,6 +527,11 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
         <label class="check" id="dblWrap"><input type="checkbox" id="dbl"> Ghép 2 dải lên khổ 4×6" để in rồi cắt đôi</label>
         <button class="btn primary" id="btnExport2" type="button">Tải ảnh về</button>
       </div>
+      <div class="group" id="printGroup"><h3>In ảnh</h3>
+        <button class="btn" id="btnPrint2" type="button">In ảnh ngay</button>
+        <p class="note" id="printInfo"></p>
+        <p class="note">Trong hộp thoại in: chọn máy in ảnh, khổ giấy đúng như trên, <b>Lề: Không</b>, <b>Tỷ lệ: 100%</b> (hoặc "Vừa khổ giấy"). Phím tắt: Ctrl + P.</p>
+      </div>
     </section>
     <div class="panel-foot"><span><b>Zion Photobooth</b> · đặt lịch chụp sự kiện</span><a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener"><i>Zalo</i>0888 191 504</a></div>
   </aside>
@@ -567,6 +583,8 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
     <button class="btn big" id="camDone" type="button">Xong, về khung ảnh</button>
   </div>
 </div>
+<div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
+<style id="printPage"></style>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1274,7 +1292,7 @@ function syncUI() {
   document.querySelectorAll('.lcard').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S.layout));
   document.querySelectorAll('#filters .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === S.filter));
   ranges.forEach(([id, key, out]) => { $(id).value = S[key]; $(out).textContent = Math.round(S[key] * 1000) / 10; });
-  $('#cBor').value = S.borderColor; $('#cBg').value = S.bgOverride || themeBaseColor(); $('#footer').checked = S.footer; $('#brand').checked = S.brand;
+  $('#cBor').value = S.borderColor; $('#cBg').value = S.bgOverride || themeBaseColor(); $('#footer').checked = S.footer; $('#brand').checked = S.brand; if ($('#printInfo')) $('#printInfo').textContent = 'Khổ giấy: ' + pageFor()[1];
   document.querySelectorAll('#quality .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.q === S.quality));
   const sz = SIZES.find(s => s.id === S.sizeId);
   $('#dblWrap').hidden = S.sizeId !== 'strip';
@@ -1340,6 +1358,35 @@ function showModal(blob) { if (modalUrl) URL.revokeObjectURL(modalUrl); modalUrl
 $('#modalClose').onclick = () => { $('#modal').hidden = true; };
 $('#modal').onclick = e => { if (e.target.id === 'modal') $('#modal').hidden = true; };
 $('#btnExport').onclick = exportImage; $('#btnExport2').onclick = exportImage; $('#mbExport').onclick = exportImage;
+/* ---------- In ảnh ---------- */
+const PAGE = { strip: ['2in 6in', '2×6 in (5×15 cm)'], '4x6': ['4in 6in', '4×6 in (10×15 cm)'], '6x4': ['6in 4in', '6×4 in (15×10 cm)'], '5x7': ['5in 7in', '5×7 in (13×18 cm)'], a5: ['A5', 'A5 (14,8×21 cm)'] };
+function pageFor() { if (S.sizeId === 'strip' && $('#dbl').checked) return ['4in 6in', '4×6 in (10×15 cm) · 2 dải'];
+  return PAGE[S.sizeId] || [null, 'giấy thường (A4/Letter), ảnh tự căn giữa vừa trang']; }
+const CAN_PRINT = !window.claude && typeof window.print === 'function';
+async function printImage() {
+  if (!CAN_PRINT) { toast('Trang xem thử này không in được. Hãy mở bản web hoặc app để in.'); return; }
+  if (busy) return; busy = true; toast('Đang chuẩn bị bản in…');
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    const q = Math.min(effQuality(), 2), W = Math.round(S.W * q), H = Math.round(S.H * q);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const keep = S.sel; S.sel = null;
+    render(c.getContext('2d'), S, {}); S.sel = keep;
+    let out = c;
+    if (S.sizeId === 'strip' && $('#dbl').checked) { out = document.createElement('canvas'); out.width = W * 2; out.height = H; const x = out.getContext('2d'); x.drawImage(c, 0, 0); x.drawImage(c, W, 0); }
+    const blob = await new Promise(r => out.toBlob(r, 'image/png'));
+    if (!blob) throw new Error('blob');
+    const url = URL.createObjectURL(blob), img = $('#printImg'); img.src = url; await img.decode().catch(() => {});
+    const [size] = pageFor(); $('#printPage').textContent = size ? `@page{size:${size};margin:0}` : '@page{margin:8mm}';
+    if (size) { const m = size.match(/([\d.]+)in ([\d.]+)in/); if (m) { img.style.width = m[1] + 'in'; img.style.height = m[2] + 'in'; } else img.style.width = img.style.height = ''; }
+    else img.style.width = img.style.height = '';
+    busy = false; window.print();
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+  } catch (e) { toast('Không tạo được bản in. Hãy chọn độ nét thấp hơn rồi thử lại.'); }
+  finally { busy = false; }
+}
+$('#btnPrint').onclick = printImage; $('#btnPrint2').onclick = printImage;
+if (!CAN_PRINT) { $('#btnPrint').hidden = true; $('#printGroup').hidden = true; }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); printImage(); } });
 
 let tt; function toast(m, withUndo) { const t = $('#toast'); t.textContent = ''; const sp = document.createElement('span'); sp.textContent = m; t.append(sp);
   t.classList.toggle('has-action', !!withUndo);
