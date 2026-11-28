@@ -57,13 +57,13 @@ for n in ('icon-192.png', 'icon-512.png', 'apple-touch-icon.png'):
     src = os.path.join(ROOT, 'build', n)
     if os.path.exists(src): shutil.copy(src, os.path.join(web, n))
 ver = json.load(open(os.path.join(ROOT, 'package.json'), encoding='utf-8'))['version']
-pwa_head = ('<link rel="manifest" href="manifest.json">\n<meta name="theme-color" content="#d9304b">\n'
+pwa_head = ('<link rel="manifest" href="manifest.json">\n<meta name="theme-color" content="#c6f35c">\n'
             '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" href="icon-192.png">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Zion Photobooth">\n')
 pwa_body = "\n<script>if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js')}</script>"
 open(os.path.join(web, 'index.html'), 'w', encoding='utf-8').write(page(pwa_head, pwa_body))
 json.dump({'name': 'Zion Photobooth', 'short_name': 'Zion Booth', 'start_url': './', 'scope': './', 'display': 'standalone',
-           'orientation': 'any', 'background_color': '#f2f1f5', 'theme_color': '#d9304b', 'lang': 'vi',
+           'orientation': 'any', 'background_color': '#f2f1f5', 'theme_color': '#c6f35c', 'lang': 'vi',
            'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                      {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
           open(os.path.join(web, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
