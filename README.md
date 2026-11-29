@@ -33,3 +33,11 @@ Sau đó chuột phải → Mở, và cho phép camera.
 
 ## Bản Windows
 Giải nén zip → chạy `ZionPhotobooth.exe`. Nếu SmartScreen cảnh báo: "Thông tin bổ sung" → "Vẫn chạy".
+
+## Chụp bằng Canon 5D Mark III + in DNP trên Mac (app máy tính)
+1. **Cài gphoto2 một lần:** mở Terminal, cài Homebrew (xem brew.sh) rồi chạy `brew install gphoto2`.
+2. **Cài driver máy in DNP** cho macOS từ trang của DNP, thêm máy in trong Cài đặt hệ thống → Máy in & máy quét.
+3. **Máy ảnh:** chất lượng ảnh JPEG L (có thể kèm RAW), tắt Tự động tắt nguồn, bật Chụp Live View. Cắm cáp USB vào Mac, bật máy. Đóng EOS Utility nếu đang mở.
+4. **Trong app:** tab Xuất → Máy ảnh & máy in → Nguồn chụp: *Máy ảnh Canon qua cáp USB* → Kiểm tra máy ảnh. Chọn máy in DNP, số bản in, bật *Tự in ngay khi chụp đủ bộ* nếu muốn.
+5. **Dải 2×6":** bật *Ghép 2 dải lên khổ 4×6"* và bật chế độ cắt 2 inch trong cài đặt máy in DNP.
+6. **Dự phòng:** Nguồn chụp *Thư mục ảnh* — dùng EOS Utility/Lightroom tether lưu ảnh vào một thư mục, app tự xếp ảnh mới vào khung.

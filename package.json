@@ -1,7 +1,7 @@
 {
   "name": "zion-photobooth",
   "productName": "Zion Photobooth",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Zion Photobooth — chụp và xếp ảnh photobooth",
   "main": "main.js",
   "author": "Zion Photobooth",
@@ -52,6 +52,7 @@
     "productName": "Zion Photobooth",
     "files": [
       "main.js",
+      "preload.js",
       "app/**/*"
     ],
     "directories": {
