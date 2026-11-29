@@ -191,6 +191,7 @@ textarea{resize:vertical;min-height:60px}
 #cam .view{position:relative;min-width:0;min-height:0;display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden}
 #cam video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#000}
 #cam video.mirror{transform:scaleX(-1)}
+#cam #camLive{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#000}
 #cam .count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mark);font-size:min(34vw,240px);color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.6);pointer-events:none}
 #cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
 #cam .flash.on{opacity:1;transition:none}
@@ -532,6 +533,18 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
         <p class="note" id="printInfo"></p>
         <p class="note">Trong hộp thoại in: chọn máy in ảnh, khổ giấy đúng như trên, <b>Lề: Không</b>, <b>Tỷ lệ: 100%</b> (hoặc "Vừa khổ giấy"). Phím tắt: Ctrl + P.</p>
       </div>
+      <div class="group" id="deskGroup" hidden><h3>Máy ảnh &amp; máy in</h3>
+        <div class="row"><label for="dsSource">Nguồn chụp</label><select id="dsSource" class="field">
+          <option value="webcam">Webcam / camera máy tính</option><option value="dslr">Máy ảnh Canon qua cáp USB</option><option value="folder">Thư mục ảnh (EOS Utility, Lightroom…)</option></select></div>
+        <div class="group" id="dsDslr"><p class="note" id="dsCamStatus">Cắm cáp USB vào máy ảnh, bật máy rồi bấm Kiểm tra.</p><button class="btn sm" id="dsDetect" type="button">Kiểm tra máy ảnh</button></div>
+        <div class="group" id="dsFolder"><p class="note" id="dsFolderPath">Chưa chọn thư mục.</p><button class="btn sm" id="dsPickFolder" type="button">Chọn thư mục ảnh</button></div>
+        <div class="row"><label for="dsPrinter">Máy in</label><select id="dsPrinter" class="field"></select></div>
+        <div class="row"><label for="dsCopies">Số bản in</label><select id="dsCopies" class="field"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <label class="check"><input type="checkbox" id="dsAuto"> Tự in ngay khi chụp đủ bộ</label>
+        <label class="check"><input type="checkbox" id="dsDialog"> Luôn hiện hộp thoại in</label>
+        <button class="btn" id="dsTestPrint" type="button">In thử khung hiện tại</button>
+        <p class="note">Máy in DNP: chọn khổ 4×6 (PC). Dải 2×6": bật "Ghép 2 dải" ở trên và bật chế độ cắt 2 inch (2inch cut) trong cài đặt máy in.</p>
+      </div>
     </section>
     <div class="panel-foot"><span><b>Zion Photobooth</b> · đặt lịch chụp sự kiện</span><a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener"><i>Zalo</i>0888 191 504</a></div>
   </aside>
@@ -566,6 +579,7 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
 <div id="cam" hidden>
   <div class="view">
     <video id="camVideo" class="mirror" autoplay playsinline muted></video>
+    <img id="camLive" alt="Hình trực tiếp từ máy ảnh" hidden>
     <div class="msg" id="camMsg" hidden></div>
     <div class="shotno" id="camShotNo" hidden></div>
     <div class="count" id="camCount"></div>
@@ -574,6 +588,7 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
   <div class="side">
     <div class="group"><h3>Camera</h3><select id="camDevice" class="field" aria-label="Chọn camera"></select>
       <button class="btn" id="camFlip" type="button" hidden>Đổi camera trước / sau</button>
+      <p class="note" id="camModel" hidden></p>
       <label class="check"><input type="checkbox" id="camMirror" checked> Lật như gương</label></div>
     <div class="group"><h3>Đếm ngược</h3><div class="chips" id="camTimer">
       <button class="chip" data-t="0" aria-pressed="false">Tắt</button><button class="chip" data-t="3" aria-pressed="true">3 giây</button><button class="chip" data-t="5" aria-pressed="false">5 giây</button><button class="chip" data-t="10" aria-pressed="false">10 giây</button></div></div>
@@ -1364,6 +1379,7 @@ function pageFor() { if (S.sizeId === 'strip' && $('#dbl').checked) return ['4in
   return PAGE[S.sizeId] || [null, 'giấy thường (A4/Letter), ảnh tự căn giữa vừa trang']; }
 const CAN_PRINT = !window.claude && typeof window.print === 'function';
 async function printImage() {
+  if (DESK && DS.printer && !DS.dialog) return printDesk();
   if (!CAN_PRINT) { toast('Trang xem thử này không in được. Hãy mở bản web hoặc app để in.'); return; }
   if (busy) return; busy = true; toast('Đang chuẩn bị bản in…');
   await new Promise(r => setTimeout(r, 30));
@@ -1400,13 +1416,96 @@ function undo() { const h = hist.pop(); if (!h) { toast('Không còn thao tác n
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) { e.preventDefault(); undo(); } });
 
 
+/* ---------- App máy tính: máy ảnh Canon (gphoto2), thư mục ảnh, máy in DNP ---------- */
+const DESK = window.zionDesktop || null;
+const DS = Object.assign({ source: 'webcam', folder: '', printer: '', copies: 1, autoPrint: false, dialog: false }, (() => { try { return JSON.parse(localStorage.getItem('zion-desk') || '{}'); } catch (e) { return {}; } })());
+const saveDS = () => { try { localStorage.setItem('zion-desk', JSON.stringify(DS)); } catch (e) {} };
+const camMsgFor = d => d.reason === 'nogphoto' ? 'Chưa cài gphoto2. Mở Terminal và chạy: brew install gphoto2 (cần Homebrew), rồi mở lại app.'
+  : d.reason === 'nocamera' ? 'Chưa thấy máy ảnh. Cắm cáp USB, bật máy, tắt EOS Utility nếu đang mở, rồi thử lại.'
+  : 'Máy ảnh chưa sẵn sàng: ' + (d.message || 'lỗi không rõ') + '. Tắt rồi bật lại máy ảnh và thử lại.';
+async function dslrStart() {
+  camV.hidden = true; const li = $('#camLive'); li.hidden = false; $('#camDevice').hidden = true; $('#camFlip').hidden = true;
+  $('#camMirror').checked = false;
+  camMsg('Đang kết nối máy ảnh…');
+  const d = await DESK.detect();
+  if (!d.ok) { camMsg(camMsgFor(d)); return; }
+  camMsg(''); cam.dslr = true; cam.stream = { dslr: true }; const cm = $('#camModel'); cm.textContent = '📷 ' + d.model + ' · ảnh gốc độ phân giải đầy đủ'; cm.hidden = false;
+  if (!(await DESK.liveStart())) camMsg('Không mở được hình trực tiếp. Vẫn chụp được bình thường.');
+}
+async function grabShot() {
+  if (!cam.dslr) return grab();
+  const no = $('#camShotNo'), wasHidden = no.hidden, prev = no.textContent;
+  no.hidden = false; no.textContent = 'Đang chụp ảnh gốc…';
+  const f = $('#camFlash'); f.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('on'))); beep(1500, .12);
+  try { const bytes = await DESK.capture(); return await loadFile(new File([bytes], 'canon.jpg', { type: 'image/jpeg' })); }
+  catch (e) { toast('Máy ảnh chưa chụp được. Kiểm tra lấy nét, pin và thẻ nhớ rồi thử lại.'); return null; }
+  finally { no.textContent = prev; no.hidden = wasHidden; if (cam.dslr) DESK.liveStart(); }
+}
+function pageInches() {
+  const m = { strip: [2, 6], '4x6': [4, 6], '6x4': [6, 4], '5x7': [5, 7], a5: [5.83, 8.27] };
+  if (S.sizeId === 'strip' && $('#dbl').checked) return [4, 6];
+  return m[S.sizeId] || (S.W >= S.H ? [6, 4] : [4, 6]);
+}
+async function printDesk() {
+  if (busy) return; busy = true; toast(`Đang gửi lệnh in tới ${DS.printer}…`);
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    const q = Math.min(effQuality(), 2), W = Math.round(S.W * q), H = Math.round(S.H * q);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const keep = S.sel; S.sel = null;
+    render(c.getContext('2d'), S, {}); S.sel = keep;
+    let out = c;
+    if (S.sizeId === 'strip' && $('#dbl').checked) { out = document.createElement('canvas'); out.width = W * 2; out.height = H; const x = out.getContext('2d'); x.drawImage(c, 0, 0); x.drawImage(c, W, 0); }
+    const [wIn, hIn] = pageInches();
+    const r = await DESK.print({ dataUrl: out.toDataURL('image/jpeg', .96), deviceName: DS.printer, wIn, hIn, copies: DS.copies });
+    toast(r.ok ? `Đã in ${DS.copies} bản · ${wIn}×${hIn} in` : 'Máy in chưa nhận lệnh: ' + (r.err || 'kiểm tra máy in đã bật và còn giấy'));
+  } catch (e) { toast('Không in được. Kiểm tra máy in rồi thử lại.'); }
+  finally { busy = false; }
+}
+async function loadPrinters() {
+  const list = await DESK.printers(), sel = $('#dsPrinter'); sel.innerHTML = '';
+  sel.append(new Option('Chọn khi in (hiện hộp thoại)', ''));
+  list.forEach(p => sel.append(new Option(p.display + (p.isDefault ? ' · mặc định' : ''), p.name)));
+  if (!DS.printer) { const dnp = list.find(p => /dnp|ds-?rx|ds ?620|ds ?820|qw ?410/i.test(p.name + ' ' + p.display)); if (dnp) { DS.printer = dnp.name; saveDS(); } }
+  sel.value = list.some(p => p.name === DS.printer) ? DS.printer : '';
+}
+function syncDesk() {
+  $('#dsSource').value = DS.source; $('#dsDslr').hidden = DS.source !== 'dslr'; $('#dsFolder').hidden = DS.source !== 'folder';
+  $('#dsFolderPath').textContent = DS.folder ? 'Đang theo dõi: ' + DS.folder : 'Chưa chọn thư mục. Chọn thư mục mà EOS Utility hoặc Lightroom lưu ảnh vào.';
+  $('#dsCopies').value = String(DS.copies); $('#dsAuto').checked = DS.autoPrint; $('#dsDialog').checked = DS.dialog;
+}
+function initDesk() {
+  if (!DESK) return;
+  $('#deskGroup').hidden = false; syncDesk(); loadPrinters();
+  $('#dsSource').onchange = e => { DS.source = e.target.value; saveDS(); syncDesk(); DESK.watch(DS.source === 'folder' ? DS.folder : '');
+    if (DS.source === 'dslr') $('#dsDetect').click(); };
+  $('#dsDetect').onclick = async () => { $('#dsCamStatus').textContent = 'Đang tìm máy ảnh…'; const d = await DESK.detect();
+    $('#dsCamStatus').textContent = d.ok ? `Đã kết nối: ${d.model}. Bấm nút chụp để mở hình trực tiếp.` : camMsgFor(d); };
+  $('#dsPickFolder').onclick = async () => { const dir = await DESK.pickFolder(); if (!dir) return; DS.folder = dir; saveDS(); syncDesk(); DESK.watch(dir); toast('Đang theo dõi thư mục ảnh'); };
+  $('#dsPrinter').onchange = e => { DS.printer = e.target.value; saveDS(); };
+  $('#dsCopies').onchange = e => { DS.copies = +e.target.value; saveDS(); };
+  $('#dsAuto').onchange = e => { DS.autoPrint = e.target.checked; saveDS(); };
+  $('#dsDialog').onchange = e => { DS.dialog = e.target.checked; saveDS(); };
+  $('#dsTestPrint').onclick = () => printImage();
+  DESK.onFrame(bytes => { if (!cam.dslr) return; const li = $('#camLive'), old = li.src; li.src = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' })); if (old.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(old), 400); });
+  DESK.onFolderNew(async ({ name, data }) => {
+    if (DS.source !== 'folder') return;
+    let p; try { p = await loadFile(new File([data], name, { type: 'image/jpeg' })); } catch (e) { return; }
+    const n = LAYOUTS[S.layout].cells.length;
+    if (S.photos.filter(q => q && !q.sample).length >= n) { snap(); S.photos = []; }
+    placeShot(p); renderThumbs(); toast(`Đã nhận ảnh ${name}`);
+    if (DS.autoPrint && S.photos.filter(q => q && !q.sample).length >= n) setTimeout(printImage, 700);
+  });
+  if (DS.source === 'folder' && DS.folder) DESK.watch(DS.folder);
+}
+
 /* ---------- Camera trực tiếp ---------- */
 const cam = { stream: null, timer: 3, busy: false, shots: [], facing: 'user' };
 const camV = $('#camVideo');
 function camMsg(t) { const m = $('#camMsg'); m.textContent = t || ''; m.hidden = !t; }
 async function camStart(deviceId) {
-  if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
-  cam.stream = null;
+  camStop();
+  if (DESK && DS.source === 'dslr') return dslrStart();
+  camV.hidden = false; $('#camLive').hidden = true; $('#camDevice').hidden = false; $('#camModel').hidden = true;
   if (!navigator.mediaDevices?.getUserMedia) { camMsg('Trình xem này không mở được camera. Hãy dùng bản app Windows hoặc Mac, hoặc bấm “Thêm ảnh” để tải ảnh đã chụp.'); return; }
   try {
     cam.stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, facingMode: deviceId ? undefined : { ideal: cam.facing }, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
@@ -1428,7 +1527,7 @@ async function camStart(deviceId) {
       : 'Không mở được camera ở đây. Bạn có thể dùng bản app Windows/Mac hoặc tải ảnh đã chụp lên.');
   }
 }
-function camStop() { if (cam.stream) cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; camV.srcObject = null; }
+function camStop() { if (cam.dslr) { cam.dslr = false; DESK.liveStop(); } else if (cam.stream) cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; camV.srcObject = null; }
 function camOpen() { $('#cam').hidden = false; cam.shots = []; renderCamShots(); $('#camAuto').textContent = `Chụp cả bộ · ${LAYOUTS[S.layout].cells.length} ảnh`; camStart(); }
 function camClose() { cam.abort = true; camStop(); $('#cam').hidden = true; $('#camCount').textContent = ''; $('#camShotNo').hidden = true; renderThumbs(); buildSelbar(); draw(); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1450,13 +1549,13 @@ function placeShot(p, slot) {
   cam.shots.push(p); renderCamShots(); draw();
 }
 function renderCamShots() { const w = $('#camShots'); w.innerHTML = ''; cam.shots.forEach(p => { const im = document.createElement('img'); im.src = p.thumb; im.alt = ''; w.append(im); }); $('#camShotsTitle').textContent = `Ảnh vừa chụp · ${cam.shots.length}`; }
-async function camOne() { if (cam.busy || !cam.stream) return; cam.busy = true; cam.abort = false; try { if (await countdown()) { const p = grab(); if (p) placeShot(p); } } finally { cam.busy = false; } }
+async function camOne() { if (cam.busy || !cam.stream) return; cam.busy = true; cam.abort = false; try { if (await countdown()) { const p = await grabShot(); if (p) placeShot(p); } } finally { cam.busy = false; } }
 async function camAuto() {
   if (cam.busy || !cam.stream) return; cam.busy = true; cam.abort = false;
   const n = LAYOUTS[S.layout].cells.length; snap(); S.photos = []; cam.shots = []; renderCamShots();
   const no = $('#camShotNo'); no.hidden = false;
-  try { for (let i = 0; i < n; i++) { no.textContent = `Ảnh ${i + 1} / ${n}`; if (!(await countdown())) break; const p = grab(); if (p) placeShot(p, i); if (i < n - 1) await wait(900); }
-    if (!cam.abort) { no.textContent = 'Xong!'; await wait(800); camClose(); toast(`Đã chụp ${n} ảnh vào khung`); } }
+  try { for (let i = 0; i < n; i++) { no.textContent = `Ảnh ${i + 1} / ${n}`; if (!(await countdown())) break; const p = await grabShot(); if (p) placeShot(p, i); if (i < n - 1) await wait(900); }
+    if (!cam.abort) { no.textContent = 'Xong!'; await wait(800); camClose(); toast(`Đã chụp ${n} ảnh vào khung`); if (DESK && DS.autoPrint) setTimeout(printImage, 700); } }
   finally { cam.busy = false; no.hidden = true; }
 }
 $('#btnCam').onclick = camOpen; $('#btnShutter').onclick = camOpen; $('#mbShoot').onclick = camOpen; $('#noteShoot').onclick = camOpen; $('#camDone').onclick = camClose; $('#camOne').onclick = camOne; $('#camAuto').onclick = camAuto;
@@ -1487,7 +1586,7 @@ stage.addEventListener('pointermove', e => { if (!v3) return; const r = stage.ge
 const SAMPLES = Array.from({ length: 9 }, (_, i) => samplePhoto(i));
 S.photos = SAMPLES.slice(0, 6);
 buildConcepts(); buildSizes(); buildLayouts(); buildFilters(); buildStickers(); buildText();
-applyTheme('wedding'); renderThumbs();
+applyTheme('wedding'); renderThumbs(); initDesk();
 const loads = FONTS.map(([f, w]) => `${w} 40px "${f}"`).concat(['500 40px "Baloo 2"', '400 40px "Be Vietnam Pro"', '800 40px "Be Vietnam Pro"', 'italic 500 40px "Playfair Display"', 'italic 500 40px "Lora"', 'italic 500 40px "Cormorant Garamond"', '500 40px "Montserrat"', '400 40px "Space Mono"', '400 40px "Charm"']);
 Promise.allSettled(loads.map(f => document.fonts.load(f, 'Ảnh đẹp ữ'))).then(() => {
   SAMPLES.forEach((s, i) => { const n = samplePhoto(i); s.img = n.img; s.prev = n.prev; s.thumb = n.thumb; });
